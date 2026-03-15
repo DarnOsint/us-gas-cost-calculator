@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free US Gas Cost Calculator — estimate fuel costs for road trips and commutes. Enter distance, MPG, and gas price to calculate total cost, gallons needed, and cost per mile.">
+    <meta name="keywords" content="gas cost calculator, fuel price, MPG, miles per gallon, road trip cost, commute fuel cost, gas tax, fuel economy, US gas calculator">
+    <meta name="author" content="DarnOsint">
+    <title>US Gas Cost Calculator 2025 | Free Fuel & Road Trip Cost Estimator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>US Gas Cost Calculator</h1>
+        <p class="subtitle">Free Fuel & Road Trip Cost Estimator</p>
+    </header>
+
+    <main>
+        <!-- Calculator Section -->
+        <section class="calculator card">
+            <h2>Calculate Fuel Cost</h2>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="distance">Distance (miles)</label>
+                    <input type="number" id="distance" min="0" step="0.1" placeholder="e.g. 350">
+                </div>
+                <div class="form-group">
+                    <label for="mpg">Fuel Economy (MPG)</label>
+                    <input type="number" id="mpg" min="0.1" step="0.1" placeholder="e.g. 28">
+                </div>
+                <div class="form-group">
+                    <label for="gasPrice">Gas Price ($/gallon)</label>
+                    <input type="number" id="gasPrice" min="0" step="0.01" placeholder="e.g. 3.50">
+                </div>
+                <div class="form-group">
+                    <label for="tripType">Trip Type</label>
+                    <select id="tripType">
+                        <option value="oneway">One-Way</option>
+                        <option value="roundtrip">Round Trip</option>
+                    </select>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="commuteMode">
+                        Commute Mode (recurring trips)
+                    </label>
+                </div>
+                <div class="form-group commute-options" id="commuteOptions">
+                    <label for="commuteDays">Commute Days per Week</label>
+                    <input type="number" id="commuteDays" min="1" max="7" value="5" step="1">
+                </div>
+            </div>
+            <button id="calculateBtn" class="btn-primary">Calculate</button>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results card" id="results">
+            <h2>Results</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <span class="result-label">Gallons Needed</span>
+                    <span class="result-value" id="gallonsNeeded">—</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Total Fuel Cost</span>
+                    <span class="result-value" id="totalCost">—</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Cost per Mile</span>
+                    <span class="result-value" id="costPerMile">—</span>
+                </div>
+            </div>
+            <div class="commute-results" id="commuteResults">
+                <h3>Commute Cost Breakdown</h3>
+                <div class="results-grid">
+                    <div class="result-item">
+                        <span class="result-label">Daily Cost</span>
+                        <span class="result-value" id="dailyCost">—</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Weekly Cost</span>
+                        <span class="result-value" id="weeklyCost">—</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Monthly Cost</span>
+                        <span class="result-value" id="monthlyCost">—</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Yearly Cost</span>
+                        <span class="result-value" id="yearlyCost">—</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MPG / L/100km Converter -->
+        <section class="converter card">
+            <h2>MPG &harr; L/100km Converter</h2>
+            <div class="converter-grid">
+                <div class="form-group">
+                    <label for="mpgInput">Miles per Gallon (MPG)</label>
+                    <input type="number" id="mpgInput" min="0" step="0.1" placeholder="e.g. 30">
+                </div>
+                <div class="form-group">
+                    <label for="lkmInput">Liters per 100 km (L/100km)</label>
+                    <input type="number" id="lkmInput" min="0" step="0.1" placeholder="e.g. 7.8">
+                </div>
+            </div>
+            <p class="converter-note">Type in either field to convert automatically.</p>
+        </section>
+
+        <!-- State Gas Tax Table -->
+        <section class="gas-tax card">
+            <h2>US State Gas Tax Reference (Federal + State)</h2>
+            <p class="tax-note">Federal gas tax: $0.184/gallon. Rates shown are combined federal + state taxes (cents per gallon). Rates are approximate and subject to change.</p>
+            <div class="table-wrapper">
+                <table id="gasTaxTable">
+                    <thead>
+                        <tr>
+                            <th>State</th>
+                            <th>Total Tax (&#162;/gal)</th>
+                            <th>State</th>
+                            <th>Total Tax (&#162;/gal)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gasTaxBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 DarnOsint &mdash; <a href="https://github.com/DarnOsint/us-gas-cost-calculator" target="_blank" rel="noopener">GitHub</a> &mdash; MIT License</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
